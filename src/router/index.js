@@ -11,7 +11,7 @@ const router = createRouter({
     },
     {
       path: '/meal/:id',
-      name: 'meal-detail',
+      name: 'Meal',
       component: ()=> import('@/views/MealDetail.vue'),
       props: true,
     }

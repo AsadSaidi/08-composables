@@ -12,8 +12,8 @@ const props = defineProps({
                 <span class="badge">{{ meal.strArea }}</span>
                 <span class="badge">{{ meal.strCategory }}</span>
             </p>
-            <RouterLink class="meal-boto" :to="`/meal/${meal.idMeal}`">Veure Recepta</RouterLink>
-        </div>
+            <RouterLink :to="{ name: 'Meal', params: { id: meal.idMeal } }" class="meal-boto">Veure Recepta</RouterLink>        
+    </div>
     </div>
 </template>
 <style scoped>
