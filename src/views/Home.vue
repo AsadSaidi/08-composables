@@ -18,7 +18,7 @@ const handleSearch = () => {
   <main>
     <header class="main-header">
       <div class="header-content">
-        <h1>🍽️ Buscador de Receptes</h1>
+        <h1>Buscador de Receptes</h1>
         <p class="subtitle">Descobreix plats de tot el món i consulta la seva recepta!</p>
       </div>
     </header>
@@ -32,7 +32,7 @@ const handleSearch = () => {
           </svg>
           <input 
             v-model="query" 
-            placeholder="Cerca un plat... (ex: chicken, pasta, beef)"
+            placeholder="Cerca un plat..."
             @keyup.enter="handleSearch"
             class="input-search"
           >
@@ -49,18 +49,10 @@ const handleSearch = () => {
     </div>
 
     <div v-if="error" class="error-state">
-      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="12" y1="8" x2="12" y2="12"></line>
-        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-      </svg>
       <p>{{ error }}</p>
     </div>
 
     <div v-if="data && data.meals && data.meals.length" class="results-section">
-      <div class="results-header">
-        <p class="results-count">{{ data.meals.length }} plats trobats</p>
-      </div>
       <div class="container">
         <MealCard 
           v-for="meal in data.meals" 
@@ -72,12 +64,6 @@ const handleSearch = () => {
     </div>
 
     <div v-else-if="data && (!data.meals || !data.meals.length) && !loading" class="no-result">
-      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-        <circle cx="12" cy="12" r="10"></circle>
-        <line x1="8" y1="15" x2="16" y2="15"></line>
-        <line x1="9" y1="9" x2="9.01" y2="9"></line>
-        <line x1="15" y1="9" x2="15.01" y2="9"></line>
-      </svg>
       <h3>No s'han trobat plats</h3>
       <p>Prova amb un altre terme de cerca</p>
     </div>
@@ -229,26 +215,6 @@ input::placeholder {
   font-size: 1.1rem;
   color: #64748b;
   font-weight: 500;
-}
-
-.error-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 20px;
-  animation: fadeIn 0.3s ease-out;
-}
-
-.error-state svg {
-  color: #ef4444;
-  margin-bottom: 16px;
-}
-
-.error-state p {
-  font-size: 1.15rem;
-  color: #ef4444;
-  font-weight: 600;
 }
 
 .results-section {

@@ -8,6 +8,12 @@ const router = createRouter({
       path: '/',
       name: 'home',
       component: Home,
+    },
+    {
+      path: '/meal/:id',
+      name: 'meal-detail',
+      component: ()=> import('@/views/MealDetail.vue'),
+      props: true,
     }
   ],
 })
